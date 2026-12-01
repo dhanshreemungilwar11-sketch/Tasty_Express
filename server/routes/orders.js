@@ -44,11 +44,15 @@ export async function loadOrders(whereSql, params) {
 // The browser only sends item ids and quantities. Prices are read from the
 // database here, so nobody can change what they pay by editing the request.
 router.post("/", async (req, res) => {
-  const { items = [], address = "", phone = "", paymentMethod = "cod", notes = "" } = req.body;
+  const { items = [], address = "", phone: rawPhone = "", paymentMethod = "cod", notes = "" } = req.body;
 
   if (!Array.isArray(items) || items.length === 0) return res.status(400).json({ error: "Your cart is empty" });
   if (address.trim().length < 10) return res.status(400).json({ error: "Please enter your full delivery address" });
-  if (!/^[6-9]\d{9}$/.test(phone.trim())) return res.status(400).json({ error: "Please enter a valid 10-digit mobile number" });
+  // Accept "+91 98765 43210", "098765-43210" etc. and store the plain 10 digits.
+  let phone = String(rawPhone).replace(/\D/g, "");
+  if (phone.length === 12 && phone.startsWith("91")) phone = phone.slice(2);
+  if (phone.length === 11 && phone.startsWith("0")) phone = phone.slice(1);
+  if (!/^[6-9]\d{9}$/.test(phone)) return res.status(400).json({ error: "Please enter a valid 10-digit mobile number" });
   if (!["cod", "upi_on_delivery"].includes(paymentMethod)) return res.status(400).json({ error: "Invalid payment method" });
 
   const ids = items.map((i) => Number(i.menuItemId));
@@ -74,7 +78,7 @@ router.post("/", async (req, res) => {
     const [result] = await conn.query(
       `INSERT INTO orders (user_id, subtotal, delivery_fee, total, address, phone, payment_method, notes)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [req.user.id, subtotal, deliveryFee, total, address.trim(), phone.trim(), paymentMethod, notes.trim() || null]
+      [req.user.id, subtotal, deliveryFee, total, address.trim(), phone, paymentMethod, notes.trim() || null]
     );
     for (const { menuItem, qty } of lines) {
       await conn.query("INSERT INTO order_items (order_id, menu_item_id, name, price, quantity) VALUES (?, ?, ?, ?, ?)", [

@@ -1,0 +1,128 @@
+.account-section { padding-top: 40px; }
+.account-container {
+  display: flex;
+  justify-content: center;
+}
+
+.account-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 36px 32px;
+}
+
+.account-tabs {
+  display: flex;
+  background: var(--color-bg);
+  border-radius: var(--radius-pill);
+  padding: 5px;
+  margin-bottom: 28px;
+}
+.account-tabs button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 11px 0;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--color-ink-soft);
+  transition: all 0.18s ease;
+}
+.account-tabs button.is-active {
+  background: var(--color-ink);
+  color: white;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.account-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.account-form input {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+.account-form input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.account-form button { margin-top: 6px; }
+
+.account-switch {
+  text-align: center;
+  margin: 20px 0 0;
+  font-size: 0.88rem;
+}
+.account-switch button {
+  border: none;
+  background: none;
+  color: var(--color-red);
+  font-weight: 600;
+  padding: 0;
+}
+
+.account-hint {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--color-ink);
+  font-size: 0.88rem;
+}
+.account-name { margin-bottom: 2px; }
+.account-email { margin-bottom: 24px; }
+.account-links { display: flex; flex-direction: column; gap: 10px; }
+.account-links .btn { width: 100%; }
+
+.account-form input[aria-invalid="true"] { border-color: var(--color-red); }
+.account-form button:disabled { opacity: 0.6; cursor: wait; }
+
+/* shared by every form in the app */
+.field-error {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-red);
+}
+.form-error {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #fde8e3;
+  color: #a5341a;
+  font-size: 0.88rem;
+}
+
+.demo-logins {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--color-border);
+  text-align: center;
+}
+.demo-logins p { font-size: 0.85rem; margin-bottom: 10px; }
+.demo-logins div { display: flex; gap: 10px; justify-content: center; }
+.demo-logins button {
+  border: 1.5px solid var(--color-ink);
+  background: transparent;
+  color: var(--color-ink);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+}
+.demo-logins button:hover { background: var(--color-ink); color: white; }

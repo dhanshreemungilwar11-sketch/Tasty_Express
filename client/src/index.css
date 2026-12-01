@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Brand palette — sampled from the Tasty Express logo */
+  --color-primary: #F2942B;       /* bun orange */
+  --color-primary-dark: #D97A16;
+  --color-primary-light: #FDEBD2;
+  --color-ink: #452247;           /* plum outline / headings */
+  --color-ink-soft: #6B4770;
+  --color-bg: #FFF6EA;            /* warm cream */
+  --color-surface: #FFFFFF;
+  --color-red: #E1502E;           /* tomato — CTAs, alerts, discounts */
+  --color-green: #6FA83E;         /* lettuce — success, veg marker */
+  --color-yellow: #F6CD4D;        /* cheese — badges, ratings */
+  --color-pink: #E08FB0;          /* onion — decorative accent */
+  --color-border: #EEDFC8;
+
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 6px 20px rgba(69, 34, 71, 0.09);
+  --shadow-pop: 0 14px 32px rgba(69, 34, 71, 0.18);
+
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+}
+
+p { line-height: 1.6; margin: 0 0 1em; color: var(--color-ink-soft); }
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+button { font-family: inherit; cursor: pointer; }
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 72px 0;
+}
+
+.section-head {
+  max-width: 620px;
+  margin: 0 0 40px;
+}
+
+.section-head.center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--color-red);
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 14px 28px;
+  border-radius: var(--radius-pill);
+  border: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px) scale(0.98); }
+
+.btn-primary {
+  background: var(--color-red);
+  color: white;
+  box-shadow: var(--shadow-card);
+}
+.btn-primary:hover { background: #c94526; box-shadow: var(--shadow-pop); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+}
+.btn-outline:hover { background: var(--color-ink); color: white; }
+
+.btn-light {
+  background: white;
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+.btn-light:hover { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+
+/* speed-line motif, echoing the logo */
+.speed-divider {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto;
+  width: fit-content;
+}
+.speed-divider span {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-primary);
+}
+.speed-divider span:nth-child(1) { width: 28px; opacity: 0.35; }
+.speed-divider span:nth-child(2) { width: 44px; opacity: 0.65; }
+.speed-divider span:nth-child(3) { width: 64px; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 720px) {
+  .section { padding: 52px 0; }
+}
+
+.toast-stack {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--color-ink);
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pop);
+  animation: toast-in 0.25s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

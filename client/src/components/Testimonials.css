@@ -1,0 +1,31 @@
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.testimonial-card {
+  margin: 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 26px 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.stars { display: flex; gap: 3px; color: var(--color-yellow); margin-bottom: 12px; }
+
+.testimonial-card p {
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+
+.testimonial-card cite {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--color-red);
+}
+
+@media (max-width: 860px) {
+  .testimonial-grid { grid-template-columns: 1fr; }
+}
